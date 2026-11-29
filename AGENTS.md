@@ -14,7 +14,7 @@ was asked for.
 | `notes/progression.md` | The 6-chapter curriculum: what each chapter teaches, why, and its exercises. |
 | `notes/lesson_template.py` | The lesson skeleton every future lesson copies. Its two doctests are the entire test suite today. |
 | `src/chapter_N/` (not created yet) | Where lessons land once written, one directory per chapter; `testpaths` in `pyproject.toml` already points here. |
-| `pyproject.toml` | Project metadata; pytest, ruff, and mypy config; dev dependencies. |
+| `pyproject.toml` | Project metadata; pytest, Ruff, and ty configuration; dev dependencies. |
 | `.github/workflows/tests.yml` | CI: the gates in [CONTRIBUTING.md](.github/CONTRIBUTING.md#the-gates). |
 
 ## Which policy applies
@@ -36,9 +36,24 @@ stated twice, the file listed above is the one that governs.
 - Every lesson demonstrates a pytest internal via `_pytest` introspection —
   `FixtureManager`, `FixtureRequest`, `hookimpl`, and similar — not only
   public-API usage. That is this repository's reason to exist.
-- `src/` does not exist yet. `testpaths` in `pyproject.toml` and
-  `[tool.mypy] files` both point there, so a bare `uv run mypy` fails today;
-  use the commands in [CONTRIBUTING.md](.github/CONTRIBUTING.md#the-gates).
+- `src/` is reserved for future chapters. Run the root type check and the doctests as described in [CONTRIBUTING.md](.github/CONTRIBUTING.md#the-gates).
+
+## Python typing
+
+Give callers the most precise signature that covers supported behavior. Use
+`object` for a parameter only when every value is valid or when the function
+accepts unknown input for validation. Narrow unknown values before using them.
+Reserve `Any` for an inherently dynamic interface where Python cannot express
+the input contract. Explain the reason there and keep unchecked values out of
+the rest of the API.
+
+Before weakening a type, inspect real callers and try a precise alternative.
+A union can describe known alternatives, a protocol can name the operations a
+caller must provide, and a type parameter can preserve the relationship between
+an input and its result. Try both a supported call and a plausible misuse with
+ty. Check what downstream callers infer, whether the error is understandable,
+and whether existing valid calls still work. Never widen a type, cast a value,
+or suppress a diagnostic solely to make the checker pass.
 
 ## References
 

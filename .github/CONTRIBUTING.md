@@ -33,11 +33,10 @@ $ uv run ruff check .
 Type-check:
 
 ```console
-$ uv run mypy .
+$ uv run ty check --error-on-warning .
 ```
 
-Bare `uv run mypy` (no path) fails today: `[tool.mypy] files = ["src/"]`
-points at a directory that does not exist yet. Always pass `.`.
+Checking the repository root covers the lesson template and future chapters.
 
 Test:
 
@@ -90,7 +89,7 @@ $ uv run py.test path/to/lesson.py
 ```
 
 ```console
-$ uv run mypy path/to/lesson.py
+$ uv run ty check --error-on-warning path/to/lesson.py
 ```
 
 ```console
