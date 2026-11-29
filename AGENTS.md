@@ -14,7 +14,7 @@ was asked for.
 | `notes/progression.md` | The 6-chapter curriculum: what each chapter teaches, why, and its exercises. |
 | `notes/lesson_template.py` | The lesson skeleton every future lesson copies. Its two doctests are the entire test suite today. |
 | `src/chapter_N/` (not created yet) | Where lessons land once written, one directory per chapter; `testpaths` in `pyproject.toml` already points here. |
-| `pyproject.toml` | Project metadata; pytest, ruff, and mypy config; dev dependencies. |
+| `pyproject.toml` | Project metadata; pytest, Ruff, and ty configuration; dev dependencies. |
 | `.github/workflows/tests.yml` | CI: the gates in [CONTRIBUTING.md](.github/CONTRIBUTING.md#the-gates). |
 
 ## Which policy applies
@@ -36,9 +36,7 @@ stated twice, the file listed above is the one that governs.
 - Every lesson demonstrates a pytest internal via `_pytest` introspection —
   `FixtureManager`, `FixtureRequest`, `hookimpl`, and similar — not only
   public-API usage. That is this repository's reason to exist.
-- `src/` does not exist yet. `testpaths` in `pyproject.toml` and
-  `[tool.mypy] files` both point there, so a bare `uv run mypy` fails today;
-  use the commands in [CONTRIBUTING.md](.github/CONTRIBUTING.md#the-gates).
+- `src/` is reserved for future chapters. Run the root type check and the doctests as described in [CONTRIBUTING.md](.github/CONTRIBUTING.md#the-gates).
 
 ## References
 
